@@ -614,7 +614,9 @@ import { expectType } from 'tsd'
 // Test case from `wx.chooseInvoiceTitle`
 {
   wx.chooseInvoiceTitle({
-    success() {},
+    success(res) {
+      expectType<'0' | '1'>(res.type)
+    },
   })
 }
 
