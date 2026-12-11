@@ -49,16 +49,18 @@ Both PR and issue are welcomed for definitions of pages (`Page`), custom compone
 
 ### Contributors
 
-- [Baran](https://github.com/baranwang)
-- [MinLiang Zeng](https://github.com/zenml/)
-- [Garfield Lee](https://github.com/Garfield550)
+- [lvzl](https://github.com/lv-z-l)
 - [Mr.Hope](https://github.com/Mister-Hope)
-- [chs97](https://github.com/chs97)
-- [Jelf](https://github.com/okxiaoliang4)
+- [Yang Mingshan](https://github.com/yangmingshan)
+- [mango](https://github.com/busy-dog)
+- [Baran](https://github.com/baranwang)
+- [creanme](https://github.com/mlzzen)
 - [xieyuhang](https://github.com/haiya6)
 - [苏杰豪](https://github.com/Megasu)
-- [Yang Mingshan](https://github.com/yangmingshan)
-- [lvzl](https://github.com/lv-z-l)
+- [Garfield Lee](https://github.com/Garfield550)
+- [chs97](https://github.com/chs97)
+- [Jelf](https://github.com/okxiaoliang4)
+- [nishino-tsukasa](https://github.com/nishino-tsukasa)
 
 ### Automated tests
 

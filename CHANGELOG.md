@@ -1,3 +1,8 @@
+## 2026-12-11 v5.3.2
+- 更新 API 定义到 3.18.2
+
+合入 [#386](https://github.com/wechat-miniprogram/api-typings/pull/386) by [@nishino-tsukasa](https://github.com/nishino-tsukasa)：
+
 ## 2026-11-06 v5.3.1
 - 更新 API 定义到 3.17.6
 

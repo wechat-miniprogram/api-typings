@@ -621,8 +621,13 @@ declare namespace WechatMiniprogram {
     interface ApplyStickerOption {
         /** 贴纸类型 */
         stickers: Sticker[]
-        /** 贴纸类型 */
-        type: string
+        /** 贴纸类型
+         *
+         * 可选值：
+         * - '2D': 2D贴纸;
+         * - 'front': 前景贴纸;
+         * - 'back': 背景贴纸; */
+        type: '2D' | 'front' | 'back'
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: ApplyStickerCompleteCallback
         /** 接口调用失败的回调函数 */
@@ -650,12 +655,19 @@ declare namespace WechatMiniprogram {
         numberOfChannels: number
         /** 存储在缓存区的PCM数据的采样率（单位为sample/s) */
         sampleRate: number
-        /** [AudioBuffer.copyFromChannel()](https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/AudioBuffer.copyFromChannel.html)
+        /** [AudioBuffer.copyFromChannel(Float32Array destination, number channelNumber, number startInChannel)](https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/AudioBuffer.copyFromChannel.html)
          *
          * 在插件中使用：不支持
          *
          * 从AudioBuffer的指定频道复制到数组终端。 */
-        copyFromChannel(): void
+        copyFromChannel(
+            /** 通道数据复制的目标数组 */
+            destination: Float32Array,
+            /** 当前AudioBuffer的通道号，用于复制通道数据 */
+            channelNumber: number,
+            /** 用于复制数据的可选偏移量 */
+            startInChannel?: number
+        ): void
         /** [AudioBuffer.copyToChannel(Float32Array source, number channelNumber, number startInChannel)](https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/AudioBuffer.copyToChannel.html)
          *
          * 在插件中使用：不支持
@@ -1803,12 +1815,55 @@ const ruleId = cacheManager.addRule({
          *
          * 目前支持的操作有
          * - 安卓：xor, source-over, source-atop, destination-out, lighter, overlay, darken, lighten, hard-light
-         * - iOS：xor, source-over, source-atop, destination-over, destination-out, lighter, multiply, overlay, darken, lighten, color-dodge, color-burn, hard-light, soft-light, difference, exclusion, saturation, luminosity */
-        globalCompositeOperation: string
+         * - iOS：xor, source-over, source-atop, destination-over, destination-out, lighter, multiply, overlay, darken, lighten, color-dodge, color-burn, hard-light, soft-light, difference, exclusion, saturation, luminosity
+         *
+         * 可选值：
+         * - 'xor': iOS/Android 支持;
+         * - 'source-over': iOS/Android 支持;
+         * - 'source-atop': iOS/Android 支持;
+         * - 'destination-out': iOS/Android 支持;
+         * - 'lighter': iOS/Android 支持;
+         * - 'overlay': iOS/Android 支持;
+         * - 'darken': iOS/Android 支持;
+         * - 'lighten': iOS/Android 支持;
+         * - 'hard-light': iOS/Android 支持;
+         * - 'destination-over': 仅 iOS 支持;
+         * - 'multiply': 仅 iOS 支持;
+         * - 'color-dodge': 仅 iOS 支持;
+         * - 'color-burn': 仅 iOS 支持;
+         * - 'soft-light': 仅 iOS 支持;
+         * - 'difference': 仅 iOS 支持;
+         * - 'exclusion': 仅 iOS 支持;
+         * - 'saturation': 仅 iOS 支持;
+         * - 'luminosity': 仅 iOS 支持; */
+        globalCompositeOperation:
+            | 'xor'
+            | 'source-over'
+            | 'source-atop'
+            | 'destination-out'
+            | 'lighter'
+            | 'overlay'
+            | 'darken'
+            | 'lighten'
+            | 'hard-light'
+            | 'destination-over'
+            | 'multiply'
+            | 'color-dodge'
+            | 'color-burn'
+            | 'soft-light'
+            | 'difference'
+            | 'exclusion'
+            | 'saturation'
+            | 'luminosity'
         /** 需要基础库： `1.9.90`
          *
-         * 线条的端点样式。用法同 [CanvasContext.setLineCap()](https://developers.weixin.qq.com/miniprogram/dev/api/canvas/CanvasContext.setLineCap.html)。 */
-        lineCap: string
+         * 线条的端点样式。用法同 [CanvasContext.setLineCap()](https://developers.weixin.qq.com/miniprogram/dev/api/canvas/CanvasContext.setLineCap.html)。
+         *
+         * 可选值：
+         * - 'butt': 向线条的每个末端添加平直的边缘;
+         * - 'round': 向线条的每个末端添加圆形线帽;
+         * - 'square': 向线条的每个末端添加正方形线帽; */
+        lineCap: 'butt' | 'round' | 'square'
         /** 需要基础库： `1.9.90`
          *
          * 虚线偏移量，初始值为0 */
@@ -3894,9 +3949,9 @@ ctx.draw()
         /** 抬头类型
          *
          * 可选值：
-         * - 0: 单位;
-         * - 1: 个人; */
-        type: 0 | 1
+         * - '0': 单位;
+         * - '1': 个人; */
+        type: '0' | '1'
     }
     interface ChooseLicensePlateOption {
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
@@ -4863,6 +4918,14 @@ ctx.draw()
          *
          * 设备二进制接口类型（仅 Android 支持） */
         deviceAbi: string
+        /** 需要基础库： `3.18.2`
+         *
+         * 当前设备是否可折叠 */
+        isFoldable: boolean
+        /** 需要基础库： `3.18.2`
+         *
+         * 当前设备是否为平板 */
+        isTablet: boolean
         /** 需要基础库： `2.30.0`
          *
          * 设备内存大小，单位为 MB */
@@ -6558,6 +6621,8 @@ ctx.draw()
         success?: GetStoreTraceIdSuccessCallback
     }
     interface GetStoreTraceIdSuccessCallbackResult {
+        /** 用户是否已授权同步订单信息，0：未授权，1：已授权。未授权时订单信息不会同步至「小店与卡包-订单」，但不影响正常下单 */
+        isAuthorized: number
         /** 是否需要同步订单 */
         requireOrder: number
         /** requireOrder=1时有效，0：非二级商户号订单（内测版），1：二级商户号订单（正式版），2：两种方式皆可（过渡阶段才有，最终只会存在1） */
@@ -7777,11 +7842,11 @@ InnerAudioContext.offWaiting(listener) // 需传入与监听时同一个的函�
         /** 接口调用成功的回调函数 */
         success?: JumpToOfflinePaySuccessCallback
     }
-    interface KvList {
+    interface KvList<T = any> {
         /** key 本地缓存中指定的 key */
         key: string
         /** data 需要存储的内容。只支持原生类型、Date、及能够通过`JSON.stringify`序列化的对象。 */
-        value: any
+        value: T
     }
     /** 启动参数 */
     interface LaunchOptionsApp {
@@ -8002,7 +8067,7 @@ InnerAudioContext.offWaiting(listener) // 需传入与监听时同一个的函�
         timeout?: number
     }
     interface LoginSuccessCallbackResult {
-        /** 用户登录凭证（有效期五分钟）。开发者需要在开发者服务器后台调用 [code2Session](https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/user-login/code2Session.html)，使用 code 换取 openid、unionid、session_key 等信息 */
+        /** 用户登录凭证（有效期五分钟）。开发者需要在开发者服务器后台调用 [code2Session](https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session)，使用 code 换取 openid、unionid、session_key 等信息 */
         code: string
         errMsg: string
     }
@@ -8157,6 +8222,17 @@ InnerAudioContext.offWaiting(listener) // 需传入与监听时同一个的函�
          * - 'video': 视频; */
         type?: 'image' | 'video'
     }
+    /** 需要保存到相册的图片或视频列表，每个元素需要指定文件路径与媒体类型 */
+    interface MediaSourceItem {
+        /** 图片或视频的路径，可以是临时文件路径或本地路径 */
+        filePath: string
+        /** 媒体类型，仅支持 'image' 和 'video'
+         *
+         * 可选值：
+         * - 'image': 图片;
+         * - 'video': 视频; */
+        type: 'image' | 'video'
+    }
     /** 需要基础库： `2.9.0`
      *
      * 可通过 [MediaContainer.extractDataSource](https://developers.weixin.qq.com/miniprogram/dev/api/media/video-processing/MediaContainer.extractDataSource.html) 返回。
@@ -8213,14 +8289,14 @@ InnerAudioContext.offWaiting(listener) // 需传入与监听时同一个的函�
         markerId: number
         /** 移动路径的坐标串，坐标点格式 `{longitude, latitude}` */
         path: any[]
-        /** 平滑移动触发 map 组件 interpolatepoint 事件的插值精度，单位为 m。默认不触发。 */
-        precision: IAnyObject
         /** 根据路径方向自动改变 marker 的旋转角度 */
         autoRotate?: boolean
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: MoveAlongCompleteCallback
         /** 接口调用失败的回调函数 */
         fail?: MoveAlongFailCallback
+        /** 平滑移动触发 map 组件 interpolatepoint 事件的插值精度，单位为 m。默认不触发。 */
+        precision?: number
         /** 接口调用成功的回调函数 */
         success?: MoveAlongSuccessCallback
     }
@@ -8953,6 +9029,16 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         /** 半屏小程序初始高度 */
         initialHeight: number
     }
+    interface OnFoldStateChangeListenerResult {
+        /** 手机当前折叠状态
+         *
+         * 可选值：
+         * - 'folded': 折叠状态;
+         * - 'unfolded': 展开状态;
+         * - 'partiallyFolded': 半折叠状态;
+         * - 'unknown': 未知状态; */
+        foldState: 'folded' | 'unfolded' | 'partiallyFolded' | 'unknown'
+    }
     interface OnFrameRecordedListenerResult {
         /** 录音分片数据 */
         frameBuffer: ArrayBuffer
@@ -9010,8 +9096,11 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         errMsg: string
         /** 异步组件所属的分包 */
         subpackage: any[]
-        /** 'subpackage' 失败类型 */
-        type: string
+        /** 'subpackage' 失败类型
+         *
+         * 可选值：
+         * - 'subpackage': 异步组件所属的分包加载失败; */
+        type: 'subpackage'
     }
     interface OnLocalServiceFoundListenerResult {
         /** 服务的 ip 地址 */
@@ -9719,8 +9808,15 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         success?: OpenStickerSetViewSuccessCallback
     }
     interface OpenStoreCouponDetailFailCallbackResult {
-        /** 错误码 */
-        code: number
+        /** 错误码
+         *
+         * 可选值：
+         * - -1: 系统失败;
+         * - 0: 成功;
+         * - 109114: 优惠券不存在;
+         * - 268542430: 优惠券不存在;
+         * - 109119: 该类型优惠券不支持在小程序发放; */
+        code: -1 | 0 | 109114 | 268542430 | 109119
         /** 错误信息 */
         message: string
     }
@@ -9729,7 +9825,7 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         couponId: string
         /** 需要基础库： `3.8.11`
          *
-         * 推客参数，可以通过[接口](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/API/promotion/content/coupon/getcouponpromotersharelink.html)获取。 */
+         * 推客参数，可以通过[接口](https://developers.weixin.qq.com/doc/store/leagueheadsupplier/api/sharer/coupon/api_getpromotecouponpromotersharelink.html)获取。 */
         promoterShareLink: string
         /** 小店appid，可以通过[小店后台](https://store.weixin.qq.com/shop/setting/home)获取 */
         shopAppid: string
@@ -9756,7 +9852,7 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         message: string
     }
     interface OpenStoreOrderDetailOption {
-        /** 订单id，通过[回调事件](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/cooperation_shop/order_callback.html#%E4%BA%94%E3%80%81%E5%90%88%E4%BD%9C%E8%B4%A6%E5%8F%B7%E5%BA%97%E9%93%BA%E8%AE%A2%E5%8D%95%E9%80%9A%E7%9F%A5%E4%BA%8B%E4%BB%B6)获取 */
+        /** 订单id，通过[回调事件](https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/)获取 */
         orderId: string
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: OpenStoreOrderDetailCompleteCallback
@@ -9890,6 +9986,29 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         fail?: PauseVoiceFailCallback
         /** 接口调用成功的回调函数 */
         success?: PauseVoiceSuccessCallback
+    }
+    /** 订单详细商品信息列表。 */
+    interface PaymentProductInfo {
+        /** 商户侧该商品所属的类目。示例值：玩偶 */
+        category: string
+        /** 商品主图的url，大小建议64*64。示例值：https://mp.weixin.qq.com/123 */
+        head_img: string
+        /** 该商品原价，单位为分。示例值：5000 */
+        org_price: number
+        /** 商户商品详请页小程序路径。示例值：pages/index */
+        path: string
+        /** 用户购买该商品的数量。示例值：5 */
+        quantity: number
+        /** 该商品售价，单位为分。示例值：4000 */
+        sale_price: number
+        /** 商户系统内该商品的sku属性。示例值：50cm */
+        sku_attr: string
+        /** 商户系统内该商品的skuid。示例值：sku123 */
+        sku_id: string
+        /** 商户系统内该商品的spuid。示例值：spu123456 */
+        spu_id: string
+        /** 商品标题。示例值：QQ长鹅 */
+        title: string
     }
     /** 单条性能数据。具体数据口径请参考[性能数据文档]((performance/perf_data##_1-4-%E9%80%9A%E8%BF%87-wx-getPerformance-%E5%9C%A8%E5%B0%8F%E7%A8%8B%E5%BA%8F%E5%86%85%E8%8E%B7%E5%8F%96)) */
     interface PerformanceEntry {
@@ -10115,7 +10234,7 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         success?: PluginLoginSuccessCallback
     }
     interface PluginLoginSuccessCallbackResult {
-        /** 用于换取 openpid 的凭证（有效期五分钟）。插件开发者可以用此 code 在开发者服务器后台调用 [getPluginOpenPId](https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/user-info/basic-info/getPluginOpenPId.html) 换取 openpid。 */
+        /** 用于换取 openpid 的凭证（有效期五分钟）。插件开发者可以用此 code 在开发者服务器后台调用 [getPluginOpenPId](#) 换取 openpid。 */
         code: string
         errMsg: string
     }
@@ -10234,29 +10353,6 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         showmenu?: boolean
         /** 接口调用成功的回调函数 */
         success?: PreviewMediaSuccessCallback
-    }
-    /** 订单详细商品信息列表。 */
-    interface ProductInfo {
-        /** 商户侧该商品所属的类目。示例值：玩偶 */
-        category: string
-        /** 商品主图的url，大小建议64*64。示例值：https://mp.weixin.qq.com/123 */
-        head_img: string
-        /** 该商品原价，单位为分。示例值：5000 */
-        org_price: number
-        /** 商户商品详请页小程序路径。示例值：pages/index */
-        path: string
-        /** 用户购买该商品的数量。示例值：5 */
-        quantity: number
-        /** 该商品售价，单位为分。示例值：4000 */
-        sale_price: number
-        /** 商户系统内该商品的sku属性。示例值：50cm */
-        sku_attr: string
-        /** 商户系统内该商品的skuid。示例值：sku123 */
-        sku_id: string
-        /** 商户系统内该商品的spuid。示例值：spu123456 */
-        spu_id: string
-        /** 商品标题。示例值：QQ长鹅 */
-        title: string
     }
     /** 推广员 */
     interface PromoterResult {
@@ -10789,11 +10885,11 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
             | 'retail_pay_indirect_goods'
             | 'retail_pay_combined_goods'
             | 'retail_pay_goods_new'
-        /** 支付签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/industry/virtual-payment.html) */
+        /** 支付签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment.html) */
         paySig: string
         /** 具体支付参数见signData, 该参数需以string形式传递, 例如signData: '{"mchid":"1234567890","out_trade_no":"test1244","description":"测试测试","amount":{"order_amount":1,"currency":"CNY"},"attach":"test_attach","env":1}' */
         signData: RequestCommonPaymentSignData
-        /** 用户态签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/industry/virtual-payment.html) */
+        /** 用户态签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment.html) */
         signature: string
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: RequestCommonPaymentCompleteCallback
@@ -10829,7 +10925,7 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
          * - 4: 无需配送与提货; */
         delivery_type?: 1 | 2 | 3 | 4
         /** 订单详细商品信息列表。 */
-        product_info?: ProductInfo
+        product_info?: PaymentProductInfo
         /** B2b间连支付场景下，调用requestPaymentInfo的参数 */
         requestPaymentInfo?: RequestPaymentInfo
     }
@@ -10848,7 +10944,7 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         modelId: string
         /** 设备唯一序列号。由厂商分配，长度不能超过128字节。字符只接受数字，大小写字母，下划线（_）和连字符（-）。 */
         sn: string
-        /** [设备票据](https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/hardware-device/getSnTicket.html)，5分钟内有效。 */
+        /** [设备票据](https://developers.weixin.qq.com/miniprogram/dev/server/API/hardware-device/api_getsnticket)，5分钟内有效。 */
         snTicket: string
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: RequestDeviceVoIPCompleteCallback
@@ -11304,11 +11400,11 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
          * - 'short_series_goods': 道具直购;
          * - 'short_series_coin': 代币充值; */
         mode: 'short_series_goods' | 'short_series_coin'
-        /** 支付签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/industry/virtual-payment.html) */
+        /** 支付签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment.html) */
         paySig: string
         /** 具体支付参数见signData, 该参数需以string形式传递, 例如signData: '{"offerId":"123","buyQuantity":1,"env":0,"currencyType":"CNY","productId":"testproductId","goodsPrice":10,"outTradeNo":"xxxxxx","attach":"testdata"}' */
         signData: SignData
-        /** 用户态签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/industry/virtual-payment.html) */
+        /** 用户态签名, 详见[《签名详解》](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/virtual-payment.html) */
         signature: string
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: RequestVirtualPaymentCompleteCallback
@@ -11474,18 +11570,12 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         success?: SaveImageToPhotosAlbumSuccessCallback
     }
     interface SaveMediaToPhotosAlbumOption {
+        /** 需要保存到相册的图片或视频列表，每个元素需要指定文件路径与媒体类型 */
+        sources: MediaSourceItem[]
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: SaveMediaToPhotosAlbumCompleteCallback
         /** 接口调用失败的回调函数 */
         fail?: SaveMediaToPhotosAlbumFailCallback
-        /** 图片或视频的路径数组，可以是临时文件路径或本地路径 */
-        filePaths?: string[]
-        /** 指定保存的媒体类型数组，仅支持 'image' 和 'video'
-         *
-         * 可选值：
-         * - 'image': 图片;
-         * - 'video': 视频; */
-        mediaTypes?: Array<'image' | 'video'>
         /** 接口调用成功的回调函数 */
         success?: SaveMediaToPhotosAlbumSuccessCallback
     }
@@ -11603,6 +11693,19 @@ NFCAdapter.offDiscovered(listener) // 需传入与监听时同一个的函数对
         scrollTop: number
         /** 节点的滚动宽度 */
         scrollWidth: number
+    }
+    /** 滚动参数 */
+    interface ScrollToOptions {
+        /** 是否启用滚动动画 */
+        animated: boolean
+        /** 滚动动画时长 */
+        duration: number
+        /** 动画曲线 */
+        easingFunction: string
+        /** 左边界距离 */
+        left: number
+        /** 顶部距离 */
+        top: number
     }
     /** 需要基础库： `2.14.4`
 *
@@ -13384,6 +13487,14 @@ wx.getSetting({
          *
          * HttpDNS 服务商 Id。 HttpDNS 用法详见 [移动解析HttpDNS](https://developers.weixin.qq.com/miniprogram/dev/framework/ability/HTTPDNS.html) */
         httpDNSServiceId?: string
+        /** 需要基础库： `3.8.9`
+         *
+         * HttpDNS 超时时间。HttpDNS解析时间超过该值时不再走HttpDNS，本次请求将回退到localDNS。默认为 10000 毫秒。 HttpDNS 用法详见 [移动解析HttpDNS](https://developers.weixin.qq.com/miniprogram/dev/framework/ability/HTTPDNS.html) */
+        httpDNSTimeout?: number
+        /** 需要基础库： `3.14.2`
+         *
+         * 是否开启 TCP_NODELAY 模式，开启后将禁用Nagle算法，强制立即发送数据包。 */
+        tcpNoDelay?: boolean
         /** 套接字要连接的超时时间，默认为 2s */
         timeout?: number
     }
@@ -13804,8 +13915,12 @@ session.run({
         activityId?: string
         /** 需要基础库： `3.7.8`
          *
-         * 指定成员的方式 */
-        chooseType?: number
+         * 指定成员的方式
+         *
+         * 可选值：
+         * - 1: 以传入的 participant 为参与者;
+         * - 2: 群内所有成员均为参与者（包括后续加入）; */
+        chooseType?: 1 | 2
         /** 接口调用结束的回调函数（调用成功、失败都会执行） */
         complete?: UpdateShareMenuCompleteCallback
         /** 接口调用失败的回调函数 */
@@ -14347,7 +14462,7 @@ session.run({
          *
          * 获取所有 OSD marker，要求调 [wx.createVKSession](https://developers.weixin.qq.com/miniprogram/dev/api/ai/visionkit/wx.createVKSession.html) 时传入的 track.OSD 为 true */
         getAllOSDMarker(): VKMarker[]
-        /** [Array.&lt;Object&gt; VKSession.hitTest(number x, number y, Object reset)](https://developers.weixin.qq.com/miniprogram/dev/api/ai/visionkit/VKSession.hitTest.html)
+        /** [Array.&lt;Object&gt; VKSession.hitTest(number x, number y, boolean reset)](https://developers.weixin.qq.com/miniprogram/dev/api/ai/visionkit/VKSession.hitTest.html)
          *
          * 需要基础库： `2.20.0`
          *
@@ -14360,7 +14475,7 @@ session.run({
             /** 相对视窗的纵坐标，取值范围为 [0, 1]，0 为上边缘，1 为下边缘 */
             y: number,
             /** 是否需要重新识别其他平面，v2 版本不再需要此参数 */
-            reset: IAnyObject
+            reset?: boolean
         ): HitTestRes[]
         /** [VKSession.cancelAnimationFrame(number requestID)](https://developers.weixin.qq.com/miniprogram/dev/api/ai/visionkit/VKSession.cancelAnimationFrame.html)
          *
@@ -14975,23 +15090,30 @@ audioCtx.close().then(() => {
         createBufferSource(): BufferSourceNode
     }
     /** 一类音频处理模块，不同的Node具备不同的功能，如GainNode(音量调整)等。一个WebAudioContextNode可以通过上下文来创建。
-     * 目前已经支持以下Node：
-     * IIRFilterNode
-     * WaveShaperNode
-     * ConstantSourceNode
-     * ChannelMergerNode
-     * OscillatorNode
-     * GainNode
-     * BiquadFilterNode
-     * PeriodicWaveNode
-     * BufferSourceNode
-     * ChannelSplitterNode
-     * ChannelMergerNode
-     * DelayNode
-     * DynamicsCompressorNode
-     * ScriptProcessorNode
-     * PannerNode
-     * AnalyserNode */
+* 目前已经支持以下Node：
+* IIRFilterNode
+* WaveShaperNode
+* ConstantSourceNode
+* ChannelMergerNode
+* OscillatorNode
+* GainNode
+* BiquadFilterNode
+* PeriodicWaveNode
+* BufferSourceNode
+* ChannelSplitterNode
+* ChannelMergerNode
+* DelayNode
+* DynamicsCompressorNode
+* ScriptProcessorNode
+* PannerNode
+* AnalyserNode
+*
+* **创建一个GainNode**
+*
+* ```js
+let ctx = wx.createWebAudioContext()
+const gainNode = ctx.createGain()
+``` */
     interface WebAudioContextNode {}
     /** 提供预设的 Wi-Fi 信息列表 */
     interface WifiData {
@@ -15024,6 +15146,16 @@ audioCtx.close().then(() => {
         signalStrength: number
     }
     interface WindowInfo {
+        /** 需要基础库： `3.18.2`
+         *
+         * 当前设备的折叠状态
+         *
+         * 可选值：
+         * - 'folded': 折叠状态;
+         * - 'unfolded': 展开状态;
+         * - 'partiallyFolded': 半折叠状态;
+         * - 'unknown': 未知状态; */
+        foldState: 'folded' | 'unfolded' | 'partiallyFolded' | 'unknown'
         /** 设备像素比 */
         pixelRatio: number
         /** 在竖屏正方向下的安全区域。部分机型没有安全区域概念，也不会返回 safeArea 字段，开发者需自行兼容。 */
@@ -15080,7 +15212,7 @@ worker.terminate()
 * **示例代码**
 *
 * ```js
-// app.js
+// 小程序 app.js
 const worker = wx.createWorker('workers/index.js', {
   useExperimentalWorker: true
 })
@@ -15089,6 +15221,19 @@ const cameraContext = wx.createCameraContext()
 const cameraFrameListener = cameraContext.onCameraFrame(function() {})
 cameraFrameListener.start({
   worker: worker
+})
+```
+*
+* ```js
+// 小游戏 game.js
+const worker = wx.createWorker('workers/index.js', {
+  useExperimentalWorker: true
+})
+
+const camera = wx.createCamera({
+  success() {
+    camera.listenFrameChange(worker)
+  }
 })
 ```
 *
@@ -15381,18 +15526,6 @@ Easing.inOut(easing)
      *
      * `ScrollView` 实例，可在 `worklet` 函数内操作 `scroll-view` 组件。 */
     interface WorkletScrollViewContext {}
-    interface WorkletScrollViewContextScrollToOption {
-        /** 是否启用滚动动画 */
-        animated?: boolean
-        /** 滚动动画时长 */
-        duration?: number
-        /** 动画曲线 */
-        easingFunction?: string
-        /** 左边界距离 */
-        left?: number
-        /** 顶部距离 */
-        top?: number
-    }
     interface WriteBLECharacteristicValueOption {
         /** 蓝牙特征的 UUID */
         characteristicId: string
@@ -21418,6 +21551,33 @@ TCPSocket.offMessage(listener) // 需传入与监听时同一个的函数对象
             data: string | ArrayBuffer
         ): void
     }
+    interface TextNode {
+        /** [TextNode.getBoxesForRange(number start, number end, function callback)](https://developers.weixin.qq.com/miniprogram/dev/api/skyline/TextNode.getBoxesForRange.html)
+*
+* 需要基础库： `3.17.0`
+*
+* 在插件中使用：不支持
+*
+* 获得 text 指定文本偏移量内每行的布局盒，通常用于获得排版信息。
+*
+* **示例代码**
+*
+* ```javascript
+wx.createSelectorQuery().select('.text').node(res => {
+  res.node.getBoxesForRange(0, 10, boxes => {
+    console.log(boxes)
+  })
+}).exec()
+``` */
+        getBoxesForRange(
+            /** 起始偏移量 */
+            start: number,
+            /** 结束偏移量 */
+            end: number,
+            /** 回调函数，参数为每行的布局盒组成的数组 */
+            callback: GetBoxesForRangeCallback
+        ): void
+    }
     interface UDPSocket {
         /** [UDPSocket.close()](https://developers.weixin.qq.com/miniprogram/dev/api/network/udp/UDPSocket.close.html)
          *
@@ -22367,6 +22527,21 @@ Page({
             /** worklet 类型函数。 */
             fn: (...args: any[]) => any
         ): (...args: any[]) => any
+        /** [object worklet.getBoundingClientRect(Object nodeRef)](https://developers.weixin.qq.com/miniprogram/dev/api/ui/worklet/base/worklet.getBoundingClientRect.html)
+         *
+         * 需要基础库： `3.3.0`
+         *
+         * 在插件中使用：不支持
+         *
+         * 同步获取节点布局 boundingClientRect
+         *
+         * **示例代码**
+         *
+         * [在微信开发者工具中查看示例](https://developers.weixin.qq.com/s/Ypel2AmT84dE) */
+        getBoundingClientRect(
+            /** 操作节点 */
+            nodeRef: IAnyObject
+        ): IAnyObject
         /** [worklet.cancelAnimation(SharedValue SharedValue)](https://developers.weixin.qq.com/miniprogram/dev/api/ui/worklet/base/worklet.cancelAnimation.html)
          *
          * 在插件中使用：不支持
@@ -22376,7 +22551,7 @@ Page({
             /** 共享变量。 */
             SharedValue: Skyline.SharedValue<any>
         ): void
-        /** [worklet.scrollViewContext.scrollTo(Object object)](https://developers.weixin.qq.com/miniprogram/dev/api/ui/worklet/base/worklet.scrollViewContext.scrollTo.html)
+        /** [worklet.scrollViewContext.scrollTo(object nodeRef, Object options)](https://developers.weixin.qq.com/miniprogram/dev/api/ui/worklet/base/worklet.scrollViewContext.scrollTo.html)
          *
          * 需要基础库： `3.3.0`
          *
@@ -22387,7 +22562,12 @@ Page({
          * **示例代码**
          *
          * [在微信开发者工具中查看示例](https://developers.weixin.qq.com/s/iYlm76mv7uUg) */
-        scrollTo(option: WorkletScrollViewContextScrollToOption): void
+        scrollTo(
+            /** 操作节点 */
+            nodeRef: IAnyObject,
+            /** 滚动参数 */
+            options: ScrollToOptions
+        ): void
         /** 需要基础库： `3.3.0`
          *
          * `ScrollView` 实例，可在 `worklet` 函数内操作 `scroll-view` 组件。 */
@@ -24337,7 +24517,7 @@ wx.checkIsSupportSoterAuthentication({
 *
 * 通过 wx.login 接口获得的用户登录态拥有一定的时效性。用户越久未使用小程序，用户登录态越有可能过期。反之如果用户一直在使用小程序，则用户登录态一直保持有效。具体时效逻辑由微信维护，对开发者透明。除了过期失效外，触发获取临时登录凭证 code 的操作（[小程序登录](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html) 和 [数据预拉取](#)）可能会生成新的登录态session_key，从而使旧的 session_key 被顶替而失效。
 *
-* 开发者可以调用 wx.checkSession 接口检测用户登录态是否过期。**注意，wx.checkSession 的校验对象是最后一次获取 code 操作对应的登录态 session_key**，调用成功说明该 session_key 未过期，调用失败说明 session_key 已过期。如果要校验指定的 session_key 是否有效，可以在开发者服务器后台调用 [checkSessionKey](https://developers.weixin.qq.com/miniprogram/dev/OpenApiDoc/user-login/checkSessionKey.html)。
+* 开发者可以调用 wx.checkSession 接口检测用户登录态是否过期。**注意，wx.checkSession 的校验对象是最后一次获取 code 操作对应的登录态 session_key**，调用成功说明该 session_key 未过期，调用失败说明 session_key 已过期。如果要校验指定的 session_key 是否有效，可以在开发者服务器后台调用 [checkSessionKey](#)。
 *
 * 登录态失效后开发者可以再调用 wx.login 获取新的用户登录态。
 *
@@ -24404,7 +24584,11 @@ wx.chooseAddress({
          *
          * 在插件中使用：不支持
          *
-         * 拉起手机通讯录，选择联系人。 */
+         * 拉起手机通讯录，选择联系人。
+         *
+         * **示例代码**
+         *
+         * [在微信开发者工具中查看示例](https://developers.weixin.qq.com/s/p3lw5imK79q7) */
         chooseContact(option?: ChooseContactOption): void
         /** [wx.chooseImage(Object object)](https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.chooseImage.html)
 *
@@ -27339,6 +27523,26 @@ wx.offError(listener) // 需传入与监听时同一个的函数对象
             /** onError 传入的监听函数。不传此参数则移除所有监听函数。 */
             listener?: WxOffErrorCallback
         ): void
+        /** [wx.offFoldStateChange(function listener)](https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.offFoldStateChange.html)
+*
+* 需要基础库： `3.18.2`
+*
+* 在插件中使用：不支持
+*
+* 移除手机折叠状态变化事件的监听函数
+*
+* **示例代码**
+*
+* ```js
+const listener = function (res) { console.log(res) }
+
+wx.onFoldStateChange(listener)
+wx.offFoldStateChange(listener) // 需传入与监听时同一个的函数对象
+``` */
+        offFoldStateChange(
+            /** onFoldStateChange 传入的监听函数。不传此参数则移除所有监听函数。 */
+            listener?: OffFoldStateChangeCallback
+        ): void
         /** [wx.offGeneratePoster()](https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.offGeneratePoster.html)
          *
          * 需要基础库： `3.12.0`
@@ -28658,6 +28862,28 @@ wx.offEmbeddedMiniProgramHeightChange(func)
         onError(
             /** 小程序错误事件的监听函数 */
             listener: WxOnErrorCallback
+        ): void
+        /** [wx.onFoldStateChange(function listener)](https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.onFoldStateChange.html)
+*
+* 需要基础库： `3.18.2`
+*
+* 在插件中使用：不支持
+*
+* 监听手机折叠状态变化事件。
+*
+* **示例代码**
+*
+* ```js
+const handler = function (res) {
+  console.log(res.foldState)
+}
+
+wx.onFoldStateChange(handler)
+wx.offFoldStateChange(handler)
+``` */
+        onFoldStateChange(
+            /** 手机折叠状态变化事件的监听函数 */
+            listener: OnFoldStateChangeCallback
         ): void
         /** [wx.onGeneratePoster(function listener)](https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.onGeneratePoster.html)
 *
@@ -30651,12 +30877,12 @@ wx.requestMerchantTransfer({
          *
          * 在插件中使用：不支持
          *
-         * 仅接入了[自定义版交易组件](https://developers.weixin.qq.com/miniprogram/dev/framework/ministore/minishopopencomponent2/Introduction2)的小程序需要使用，普通小程序可直接使用 [`wx.requestPayment`](https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html)。
+         * 仅接入了[自定义版交易组件](https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/business-capabilities/ministore/minishopopencomponent2/Introduction2)的小程序需要使用，普通小程序可直接使用 [`wx.requestPayment`](https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html)。
          *
          * **前置检查**
          *
-         * 接入自定义版交易组件之后，若要发起微信支付，请先查询[需要校验的场景](https://developers.weixin.qq.com/miniprogram/dev/framework/ministore/minishopopencomponent2/API/order/check_scene)。
-         * 在需要校验的场景中，发起微信支付时，必须使用该接口，需要按照要求传入相关的[订单信息](https://developers.weixin.qq.com/miniprogram/dev/framework/ministore/minishopopencomponent2/API/order/add_order)进行校验，校验通过后用户才可以完成当前订单的支付，非需要校验的场景则可以按照商家要求自行选择传入订单信息或不传入。 */
+         * 接入自定义版交易组件之后，若要发起微信支付，请先查询[需要校验的场景](https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/)。
+         * 在需要校验的场景中，发起微信支付时，必须使用该接口，需要按照要求传入相关的[订单信息](https://developers.weixin.qq.com/doc/store/shop/API/miniandstore/)进行校验，校验通过后用户才可以完成当前订单的支付，非需要校验的场景则可以按照商家要求自行选择传入订单信息或不传入。 */
         requestOrderPayment<
             T extends RequestOrderPaymentOption = RequestOrderPaymentOption
         >(
@@ -30871,6 +31097,20 @@ wx.requestSubscribeEmployeeMessage({
 * | 20004   | The main switch is switched off                        | 用户关闭了主开关，无法进行订阅                                 |
 * | 20005   | This mini program was banned from subscribing messages | 小程序被禁封                                                   |
 * | 20013   | Reject DeviceMsg Template                              | 不允许通过该接口订阅设备消息                                      |
+*
+* **订阅状态值**
+*
+* | 值              | 含义                   | 说明                                                                               |
+* | --------------- | ---------------------- | ---------------------------------------------------------------------------------- |
+* | accept          | 用户同意订阅           | 用户勾选并确认订阅，且未开启强提醒（或语音提醒）。一次性订阅模板勾选确认后返回该值 |
+* | reject          | 用户拒绝订阅           | 用户取消勾选、点击取消或“拒绝，不再询问”，或在消息设置页关闭该模板                 |
+* | ban             | 模板已被封禁           | 模板被平台封禁，用户无法订阅，也不会收到该模板消息                                 |
+* | filter          | 模板被过滤             | 模板内容不合规被过滤，不会下发订阅消息                                             |
+* | acceptWithAudio | 同意订阅并开启语音提醒 | 仅语音提醒模板会出现，表示用户选择了“接收并语音提醒”                               |
+* | acceptWithAlert | 同意订阅并开启强提醒   | 仅强提醒模板会出现，表示用户选择了“接收并强提醒”                                   |
+*
+* `accept`、`acceptWithAudio`、`acceptWithAlert` 均表示订阅成功，开发者均可正常下发对应模板消息；`reject`、`ban`、`filter` 表示订阅失败。
+* *强提醒模板**：部分订阅消息模板为强提醒模板（是否支持强提醒由平台侧模板配置决定，订阅弹窗中会展示强提醒开关），用户在订阅时自行决定是否开启强提醒，开启时返回 `acceptWithAlert`，未开启时返回 `accept`。其中 `acceptWithAlert` 用于长期订阅模板；一次性订阅模板的强提醒能力通过订阅时下发的 SubscribeMsgCode 实现，订阅状态字符串固定返回 `accept`。
 *
 * **示例代码**
 *
@@ -31139,8 +31379,10 @@ wx.saveImageToPhotosAlbum({
 *
 * ```js
 wx.saveMediaToPhotosAlbum({
-  filePaths: ['wxfile://xxx'],
-  mediaTypes: ['image', 'video'],
+  sources: [
+    { filePath: 'wxfile://tmp_xxx.jpg', type: 'image' },
+    { filePath: 'wxfile://tmp_yyy.mp4', type: 'video' },
+  ],
   success (res) {
     console.log(res.errMsg)
   }
@@ -31279,7 +31521,11 @@ wx.startHCE({
          *
          * 在插件中使用：不支持
          *
-         * 拉起手机发送短信界面。 */
+         * 拉起手机发送短信界面。
+         *
+         * **示例代码**
+         *
+         * [在微信开发者工具中查看示例](https://developers.weixin.qq.com/s/8qGpQsmx78yI) */
         sendSms(option: SendSmsOption): void
         /** [wx.sendSocketMessage(Object object)](https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.sendSocketMessage.html)
 *
@@ -31808,7 +32054,7 @@ wx.getWifiList()
          *
          * 需要基础库： `3.9.2`
          *
-         * 在插件中使用：不支持
+         * 在插件中使用：需要基础库 `3.18.1`
          *
          * 支持拉起贴图发表页，用户可将图片与文字内容发表为贴图。
          *
@@ -33830,6 +34076,11 @@ wx.writeBLECharacteristicValue({
     type GetBoundsSuccessCallback = (
         result: GetBoundsSuccessCallbackResult
     ) => void
+    /** 回调函数，参数为每行的布局盒组成的数组 */
+    type GetBoxesForRangeCallback = (
+        /** 每行的布局盒 */
+        boxes: IAnyObject[]
+    ) => void
     /** 接口调用结束的回调函数（调用成功、失败都会执行） */
     type GetCenterLocationCompleteCallback = (
         res: GeneralCallbackResult
@@ -34768,6 +35019,10 @@ wx.writeBLECharacteristicValue({
     ) => void
     /** onEnded 传入的监听函数。不传此参数则移除所有监听函数。 */
     type OffEndedCallback = (res: GeneralCallbackResult) => void
+    /** onFoldStateChange 传入的监听函数。不传此参数则移除所有监听函数。 */
+    type OffFoldStateChangeCallback = (
+        result: OnFoldStateChangeListenerResult
+    ) => void
     /** onGetWifiList 传入的监听函数。不传此参数则移除所有监听函数。 */
     type OffGetWifiListCallback = (result: OnGetWifiListListenerResult) => void
     /** onGyroscopeChange 传入的监听函数。不传此参数则移除所有监听函数。 */
@@ -35034,6 +35289,10 @@ wx.writeBLECharacteristicValue({
         result: OnEmbeddedMiniProgramHeightChangeListenerResult
     ) => void
     type OnEndedCallback = (res: GeneralCallbackResult) => void
+    /** 手机折叠状态变化事件的监听函数 */
+    type OnFoldStateChangeCallback = (
+        result: OnFoldStateChangeListenerResult
+    ) => void
     /** 已录制完指定帧大小的文件事件的监听函数 */
     type OnFrameRecordedCallback = (
         result: OnFrameRecordedListenerResult
